@@ -352,29 +352,26 @@ st.markdown(
         margin-bottom: 10px;
     }
 
-    /* Mantener visible el botón para expandir el sidebar en cualquier versión de Streamlit */
+   /* Mantener el sidebar siempre abierto y visible */
     #MainMenu {visibility: hidden;}
     footer {visibility: hidden;}
     [data-testid="stToolbar"],
     [data-testid="stDecoration"],
-    [data-testid="stStatusWidget"] {
+    [data-testid="stStatusWidget"],
+    [data-testid="stSidebarCollapseButton"],
+    button[kind="headerNoPadding"] {
         display: none !important;
     }
-    header[data-testid="stHeader"] {
-        background: transparent !important;
-        visibility: visible !important;
-    }
-    [data-testid="collapsedControl"],
-    [data-testid="stSidebarCollapsedControl"],
-    [data-testid="stExpandSidebarButton"] {
+    section[data-testid="stSidebar"] {
         display: flex !important;
         visibility: visible !important;
-        opacity: 1 !important;
-        color: #1DB954 !important;
-        background-color: #161616 !important;
-        border: 1px solid #1DB954 !important;
-        border-radius: 8px !important;
-        z-index: 999999 !important;
+        transform: none !important;
+        width: 280px !important;
+        min-width: 280px !important;
+        max-width: 280px !important;
+    }
+    section[data-testid="stSidebar"] > div:first-child {
+        width: 280px !important;
     }
     </style>
     """,
