@@ -352,9 +352,15 @@ st.markdown(
         margin-bottom: 10px;
     }
 
-   /* Mantener el sidebar siempre abierto y visible */
+    /* Mantener el sidebar siempre abierto y eliminar la franja superior vacía */
     #MainMenu {visibility: hidden;}
     footer {visibility: hidden;}
+    header[data-testid="stHeader"] {
+        background: transparent !important;
+        height: 0px !important;
+        min-height: 0px !important;
+        pointer-events: none !important;
+    }
     [data-testid="stToolbar"],
     [data-testid="stDecoration"],
     [data-testid="stStatusWidget"],
@@ -465,7 +471,6 @@ def render_footer_identidad():
         """,
         unsafe_allow_html=True,
     )
-
 
 def estilizar_plotly(fig, height=280):
     """Aplica el tema oscuro estilo Databeats/Spotify a las gráficas de Plotly."""
